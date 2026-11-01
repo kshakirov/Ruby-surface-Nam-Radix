@@ -1,0 +1,10 @@
+class_counter_method_value() {
+    return 42
+}
+
+class_counter_instance_counter = class_counter_method_new()
+
+class_object_var_result =
+    class_counter_instance_counter_method_value()
+
+class_object_method_puts(result)

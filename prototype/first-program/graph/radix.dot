@@ -1,0 +1,22 @@
+digraph CounterRadix {
+  rankdir=TB;
+
+  root [label="root"];
+  class_counter [label="class_counter"];
+  method [label="method"];
+  value [label="value"];
+  increment [label="increment"];
+  reset [label="reset"];
+  instance [label="instance"];
+  counter [label="counter"];
+  another_counter [label="another_counter"];
+
+  root -> class_counter;
+  class_counter -> method;
+  method -> value;
+  method -> increment;
+  method -> reset;
+  class_counter -> instance;
+  instance -> counter;
+  instance -> another_counter;
+}
