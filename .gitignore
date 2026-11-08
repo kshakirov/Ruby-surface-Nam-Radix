@@ -11,6 +11,7 @@ dist/
 *.o
 *.so
 *.dylib
+prototype/spatial-vm/spatial-vm
 
 # Refal generated files
 rewriting/refal/*.rasl
