@@ -1,4 +1,4 @@
-
+#pragma  once
 #include <inttypes.h>
 
 typedef struct {
@@ -8,3 +8,14 @@ typedef struct {
     uint32_t op2;
     uint32_t op3;
 } CodeCell;
+
+
+typedef  struct{
+  uint64_t value;
+}VarSlot;
+
+
+typedef struct {
+  CodeCell * code;
+  VarSlot* var;
+  }Arena;

@@ -18,7 +18,8 @@ typedef struct {
 } Result;
 
 typedef struct {
-    CodeCell *code;
+  //    CodeCell *code;
+  Arena* arena;
     size_t code_count;
     size_t cursor;
     bool halted;

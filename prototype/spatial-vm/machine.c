@@ -1,15 +1,18 @@
+#include "arena.h"
 #include "machine.h"
 
 #include <assert.h>
 #include <stdbool.h>
+#include <stdio.h>
 
-void machine_step(Machine *m)
+void machine_step(Machine *m )
 {
     assert(m != NULL);
     assert(!m->halted);
+    printf("cursor is %d code count is %d\n", m->code_count );
     assert(m->cursor < m->code_count);
 
-    CodeCell *cell = &m->code[m->cursor];
+    CodeCell *cell = &m->arena->code[m->cursor];
 
     switch (cell->opcode) {
     case OP_NOP:
