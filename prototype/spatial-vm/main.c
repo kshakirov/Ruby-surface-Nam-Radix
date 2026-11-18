@@ -11,8 +11,8 @@ int main(void)
         {.opcode = OP_NOP},
         {.opcode = OP_NOP},
 	{.opcode = INT_ADD,.op1=3,.op2=5},
-	//	{.opcode = ASSIGN,.op1=0,.op2=0,.op3=3},
-	//	{.opcode = ASSIGN,.op1=0,.op2=1,.op3=5},
+	{.opcode = ASSIGN,.op1=0,.op2=0,.op3=3},
+	{.opcode = ASSIGN,.op1=0,.op2=1,.op3=5},
 	
         {.opcode = OP_HALT}
     };

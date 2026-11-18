@@ -9,7 +9,7 @@ void machine_step(Machine *m )
 {
     assert(m != NULL);
     assert(!m->halted);
-    printf("cursor is %d code count is %d\n", m->code_count );
+    printf("cursor is %d code count is %d\n", m->cursor,  m->code_count );
     assert(m->cursor < m->code_count);
 
     CodeCell *cell = &m->arena->code[m->cursor];
@@ -31,7 +31,10 @@ void machine_step(Machine *m )
       break;
     }
     case ASSIGN:{
-      //here will be De Brujn varibales 
+      //here will be De Brujn varibales
+      if(cell->flags == 0){
+	m->arena->var[cell->op1 + cell->op2 ].value = cell->op3;
+      }
       m->cursor++;
       break;
     }
