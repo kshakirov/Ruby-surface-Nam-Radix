@@ -31,9 +31,9 @@ void machine_step(Machine *m )
       break;
     }
     case ASSIGN:{
-      //here will be De Brujn varibales
+      //immediate value de Brujn 
       if(cell->flags == 0){
-	m->arena->var[cell->op1 + cell->op2 ].value = cell->op3;
+	m->arena->var[cell->op2 ].value = cell->op1;
       }
       m->cursor++;
       break;
