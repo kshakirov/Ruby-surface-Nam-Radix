@@ -1,0 +1,15 @@
+$ENTRY Go {
+ = <Prout <ParseKeyword ('return if x ==0')  0 >>;
+  }
+
+ParseKeyword {
+()     s.Counter =  s.Counter;
+  ('return' e.Rest) s.Counter = '~~~return~~~'  <ParseKeyword (e.Rest)  <Add s.Counter 6>> ;
+/*
+  (' return' e.Rest = '~~~return~~~') s.Counter <ParseKeyword e.Rest s.Counter > ;
+  ('if' e.Rest = '~~~if~~~') s.Counter <ParseKeyword e.Rest s.Counter> ;
+  (' if' e.Rest = ' ~~~if~~~') s.Counter <ParseKeyword e.Rest s.Counter> ;
+*/
+  (s.first e.Rest)  s.Counter = <ParseKeyword (e.Rest) <Add s.Counter 1>> ;
+
+  }
