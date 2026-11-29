@@ -1,0 +1,21 @@
+$ENTRY Go {
+ = <Prout<ParseKeyword<RewriteWord 'return if x == 0 ' >>>;
+  }
+
+RewriteWord {
+  = ;
+  e.Word ' 'e.Rest =  '~~~~'e.Word'~~~~ '<RewriteWord  e.Rest > ;
+
+  }
+
+
+
+ParseKeyword {
+  = ;
+  '~~~~return~~~~' e.Rest = '~k~~~return~~~~' <ParseKeyword e.Rest >;
+  ' ~~~~if~~~~' e.Rest = '~k~~~if~~~~' <ParseKeyword e.Rest >;
+  
+  e.Rest = e.Rest;
+
+
+  }
