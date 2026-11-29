@@ -1,5 +1,7 @@
 # ADR-DRAFT: Refal + Offset Tape — пространственная компиляция Ruby
 
+[English](ADR-DRAFT-refal-offset-tape.en.md) · [Исследования](../README.md)
+
 - **Проект:** Ruby Surface NAM Radix
 - **Статус:** Draft / Research hypothesis
 - **Назначение:** зафиксировать направление исследования для последующих экспериментов

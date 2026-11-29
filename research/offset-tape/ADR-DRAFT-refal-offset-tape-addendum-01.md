@@ -1,5 +1,7 @@
 # ADR-DRAFT — Дополнение 01
 
+[English](ADR-DRAFT-refal-offset-tape-addendum-01.en.md) · [Исследования](../README.md)
+
 ## Стабильные офсеты посредством переписываемых плейсхолдеров
 
 - **Проект:** Ruby Surface NAM Radix

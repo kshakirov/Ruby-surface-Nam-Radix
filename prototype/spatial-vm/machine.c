@@ -2,9 +2,10 @@
 #include "machine.h"
 
 #include <assert.h>
+
 #include <stdbool.h>
 #include <stdio.h>
-
+#include <stdlib.h>
 void machine_step(Machine *m )
 {
     assert(m != NULL);
@@ -23,6 +24,7 @@ void machine_step(Machine *m )
         m->halted = true;
         break;
     case INT_ADD:{
+      //result must be always updated
       if(cell->flags == 0){
 	m->result.value =         cell->op1 + cell->op2;
 	m->result.indirect = false;
@@ -34,6 +36,12 @@ void machine_step(Machine *m )
       //immediate value de Brujn 
       if(cell->flags == 0){
 	m->arena->var[cell->op2 ].value = cell->op1;
+	m->result.value =cell->op1;
+      }else if (cell->flags == 8){
+	m->arena->var[cell->op2 ].value = m->result.value;
+	
+      }else {
+	fprintf(stderr, "Assign: flag %d is not supported \n", cell->flags);
       }
       m->cursor++;
       break;
