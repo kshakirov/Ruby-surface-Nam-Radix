@@ -4,7 +4,7 @@ $ENTRY Go {
 
 RewriteWord {
   = ;
-  e.Word ' 'e.Rest =  '~~~~'e.Word'~~~~ '<RewriteWord  e.Rest > ;
+  e.Word ' 'e.Rest =  'r~~~'e.Word's~~~ '<RewriteWord  e.Rest > ;
 
   }
 
@@ -12,9 +12,10 @@ RewriteWord {
 
 ParseKeyword {
   = ;
-  '~~~~return~~~~' e.Rest = '~k~~~return~~~~' <ParseKeyword e.Rest >;
-  ' ~~~~if~~~~' e.Rest = '~k~~~if~~~~' <ParseKeyword e.Rest >;
-  
+  'r~~~returns~~~' e.Rest = 'rk~~returns~~~' <ParseKeyword e.Rest >;
+  e.Left 'r~~~ifs~~~' e.Rest =  <ParseKeyword e.Left  'rk~~ifs~~~' e.Rest >;
+  e.Left 'r~~~==s~~~' e.Rest =  <ParseKeyword e.Left 'ro~~==s~~~' e.Rest >;
+  e.Left 'r~~~' e.Rest =  <ParseKeyword e.Left 'ri~~' e.Rest >;
   e.Rest = e.Rest;
 
 
