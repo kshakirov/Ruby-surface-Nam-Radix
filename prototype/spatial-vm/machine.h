@@ -1,5 +1,6 @@
 #pragma once 
 #include "arena.h"
+#include <stdint.h>
 #include <stdlib.h>
 
 
@@ -7,7 +8,10 @@ typedef enum {
     OP_NOP,
     OP_HALT,
     INT_ADD,
-    ASSIGN
+    ASSIGN,
+    CALL,
+    RETURN
+  
 } Opcode;
 
 
@@ -25,5 +29,7 @@ typedef struct {
     bool halted;
   Result result;
 } Machine;
+
+
 
 void machine_step(Machine *m);

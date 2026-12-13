@@ -46,6 +46,17 @@ void machine_step(Machine *m )
       m->cursor++;
       break;
     }
+    case CALL:{
+      m->arena->cont->code_offset = cell->op1;
+      m->arena->cont->return_offset =m->cursor + 1;
+      m->cursor  = cell->op1;
+      
+      break;
+    }
+    case RETURN:{
+      m->cursor = m->arena->cont->return_offset;
+      break;
+    }
     default:
         assert(!"Unknown opcode");
     }

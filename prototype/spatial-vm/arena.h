@@ -14,8 +14,14 @@ typedef  struct{
   uint64_t value;
 }VarSlot;
 
+typedef struct{
+    uint32_t return_offset;
+    uint32_t code_offset;
+} ContCell;
+
 
 typedef struct {
   CodeCell * code;
   VarSlot* var;
+  ContCell* cont;
   }Arena;
