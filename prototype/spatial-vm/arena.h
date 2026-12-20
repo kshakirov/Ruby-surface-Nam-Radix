@@ -1,5 +1,6 @@
 #pragma  once
 #include <inttypes.h>
+#include <stddef.h>
 
 typedef struct {
     uint8_t opcode;
@@ -24,4 +25,6 @@ typedef struct {
   CodeCell * code;
   VarSlot* var;
   ContCell* cont;
+  size_t contCell_cursor;
+  size_t contCell_size;
   }Arena;

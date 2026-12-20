@@ -4,6 +4,7 @@
 #include <assert.h>
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 void machine_step(Machine *m )
@@ -47,14 +48,21 @@ void machine_step(Machine *m )
       break;
     }
     case CALL:{
-      m->arena->cont->code_offset = cell->op1;
-      m->arena->cont->return_offset =m->cursor + 1;
+      size_t cont_cursor = m->arena->contCell_cursor ;
+      m->arena->cont[cont_cursor].code_offset = cell->op1;
+      m->arena->cont[cont_cursor].return_offset =m->cursor + 1;
       m->cursor  = cell->op1;
+      m->arena->contCell_cursor += 1;
       
       break;
     }
     case RETURN:{
-      m->cursor = m->arena->cont->return_offset;
+      size_t cont_cursor = m->arena->contCell_cursor  ;
+      if (cont_cursor > 0){
+	cont_cursor -= 1;
+	m->arena->contCell_cursor -= 1;
+      }
+      m->cursor = m->arena->cont[cont_cursor].return_offset;
       break;
     }
     default:
