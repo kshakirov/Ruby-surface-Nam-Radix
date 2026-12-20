@@ -28,7 +28,7 @@ The fields add up to 14 bytes. That is not `sizeof(CodeCell)`: C may insert padd
 | 3 | `0x08` | `Machine.result` as the source for `ASSIGN` | [ADR-003](../adr/0003-assign-computation-result.en.md); local implementation |
 | 4–7 | `0xF0` | Reserved | Do not use |
 
-`INT_ADD` and `ASSIGN` compare the **whole** `flags` field against an accepted value. They do not support bit combinations: an unsupported value advances the cursor without writing. `OP_NOP` and `OP_HALT` do not read the flags.
+`INT_ADD` and `ASSIGN` compare the **whole** `flags` field against an accepted value. They do not support bit combinations: an unsupported value advances the cursor without writing. `OP_NOP`, `OP_HALT`, `CALL`, and `RETURN` do not read the flags.
 
 ## Instructions
 
@@ -66,6 +66,7 @@ verification of this invariant is part of Étude 02.
 
 - **On `dev`:** [`main.c`](../../prototype/spatial-vm/main.c) executes two `OP_NOP`s, computes `3 + 5`, independently assigns literal `3` to `VARS[0]`, and halts. It asserts `VARS[0].value == 3` and prints the addition result and halt cursor.
 - **Working tree only:** `machine_step` includes an `ASSIGN 0x08` branch, but the checked-in example does not exercise it. Separate acceptance check: for `x = 5 + 3`, run `INT_ADD`, then `ASSIGN 0x08` to slot 0, and check `VARS[0].value == 8`.
-- **Not implemented:** reading the source from another variable, `CALL`, `RETURN`.
+- **Étude 03:** `CALL` (opcode 4) stores `cursor + 1` in `CONT` and moves the cursor to `op1`. `RETURN` (opcode 5) reads no operands and resumes at the saved address. Neither instruction modifies `RESULT`. One call and return have been verified; see [ADR-004](../adr/0004-methods-and-continuations.en.md).
+- **Not implemented:** reading the source from another variable and nested calls.
 - **Acceptance criterion for each successful single assignment:** check the
   destination slot, `result.value`, and `result.indirect`.
